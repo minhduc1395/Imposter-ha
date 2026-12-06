@@ -66,7 +66,6 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; 
   letter-spacing: -.02em;
 }
 
-.hero-sub { margin-top: 16px; max-width: 34em; font-size: 1.02rem; }
 
 .fan { position: relative; height: 120px; margin-bottom: 18px; }
 
@@ -256,10 +255,8 @@ form { display: flex; flex-direction: column; gap: 14px; }
 
 /* ───────── chia sẻ phòng ───────── */
 
-.share { gap: 6px; }
-.share-label { font-weight: 700; }
+.share { gap: 16px; }
 .share-code { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 16vw, 4.4rem); line-height: 1; letter-spacing: .14em; }
-.share-url { color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; margin-bottom: 10px; }
 
 .qr { align-self: center; width: min(240px, 70vw); margin-top: 12px; padding: 8px; background: #fff; border: var(--line); border-radius: var(--r-md); }
 .qr svg { display: block; width: 100%; height: auto; }
@@ -316,7 +313,6 @@ form { display: flex; flex-direction: column; gap: 14px; }
 .setting { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; }
 .setting-text { display: flex; flex-direction: column; min-width: 0; }
 .setting-label { font-weight: 700; }
-.setting-hint { color: var(--muted); font-size: .88rem; line-height: 1.35; }
 
 .stepper { display: flex; align-items: center; flex: none; border: var(--line); border-radius: var(--r-md); background: #fff; overflow: hidden; }
 .stepper output { min-width: 44px; text-align: center; font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1; }
@@ -355,10 +351,8 @@ form { display: flex; flex-direction: column; gap: 14px; }
 @keyframes pulse { 50% { transform: scale(.55); } }
 
 .start { display: flex; flex-direction: column; gap: 12px; }
-.start-problem, .start-ready { text-align: center; font-weight: 500; }
-.start-problem { background: var(--paper); border: 2px solid var(--spy); border-radius: 12px; padding: 9px 12px; }
+.start-problem { text-align: center; font-weight: 500; background: var(--paper); border: 2px solid var(--spy); border-radius: 12px; padding: 9px 12px; }
 
-.foot-note { text-align: center; font-size: .9rem; font-weight: 500; }
 
 /* ───────── thẻ từ khoá ───────── */
 
@@ -404,7 +398,6 @@ form { display: flex; flex-direction: column; gap: 14px; }
 .secret-label { font-weight: 700; }
 
 .secret-word { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 12vw, 3.6rem); line-height: 1.05; overflow-wrap: anywhere; }
-.secret-note { max-width: 30em; color: var(--muted); font-size: .9rem; line-height: 1.4; }
 
 .secret-white { background: #fff; padding: 26px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 
@@ -478,7 +471,6 @@ form { display: flex; flex-direction: column; gap: 14px; }
 .ov-name { font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 13vw, 4rem); line-height: 1; color: var(--sun); overflow-wrap: anywhere; }
 .ov-sub { font-size: 1.1rem; }
 .ov-guess { font-family: var(--display); font-weight: 800; font-size: 2.4rem; line-height: 1.1; overflow-wrap: anywhere; }
-.ov-hint { margin-top: 22px; font-size: .85rem; opacity: .6; }
 
 .ov-verdict { margin-top: 14px; padding: 8px 20px; border: 3px solid #fff; border-radius: 14px; color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1.2; animation: pop .4s 1s cubic-bezier(.2, 1.5, .4, 1) both; }
 .ov-verdict.ok { background: var(--mint); }

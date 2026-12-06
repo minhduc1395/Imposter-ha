@@ -284,7 +284,6 @@
             </div>
           </div>
           <p class="ov-tail">${tail}</p>
-          <p class="ov-hint">Chạm để đóng</p>
         </div>
       </div>`;
   }
@@ -302,7 +301,6 @@
           <p class="ov-name">${esc(ev.name)}</p>
           ${body}
           ${verdict}
-          <p class="ov-hint">Chạm để đóng</p>
         </div>
       </div>`;
   }
@@ -391,7 +389,6 @@
           <span class="fan-card fan-white"></span>
         </div>
         <h1>Ai là<br>gián điệp?</h1>
-        <p class="hero-sub">Mỗi người một từ khoá bí mật. Vài người cầm từ khác, có người chẳng có từ nào. Tả khéo, nghe kỹ, rồi bỏ phiếu loại kẻ đang diễn.</p>
       </header>
 
       <section class="panel">
@@ -469,9 +466,7 @@
     }
     return `
       <section class="panel share">
-        <p class="share-label">Mã phòng</p>
         <p class="share-code">${esc(state.room.code)}</p>
-        <p class="share-url">${esc(url.replace(/^https?:\/\//, ''))}</p>
         <div class="row">
           <button class="btn btn-primary" data-action="copy">Sao chép link</button>
           ${navigator.share ? `<button class="btn" data-action="share">Chia sẻ</button>` : ''}
@@ -518,10 +513,10 @@
       </div>`;
   }
 
-  function stepper(key, label, hint, value, cls) {
+  function stepper(key, label, value, cls) {
     return `
       <div class="setting">
-        <div class="setting-text"><span class="setting-label"><i class="dot dot-${cls}"></i>${label}</span><span class="setting-hint">${hint}</span></div>
+        <div class="setting-text"><span class="setting-label"><i class="dot dot-${cls}"></i>${label}</span></div>
         <div class="stepper">
           <button class="step" data-action="step" data-key="${key}" data-delta="-1" aria-label="Giảm ${label}" ${value <= 0 ? 'disabled' : ''}>−</button>
           <output aria-label="${label}">${value}</output>
@@ -530,10 +525,10 @@
       </div>`;
   }
 
-  function toggle(key, label, hint, on) {
+  function toggle(key, label, on) {
     return `
       <div class="setting">
-        <div class="setting-text"><span class="setting-label">${label}</span><span class="setting-hint">${hint}</span></div>
+        <div class="setting-text"><span class="setting-label">${label}</span></div>
         <button class="switch ${on ? 'is-on' : ''}" role="switch" aria-checked="${on}" aria-label="${label}" data-action="toggle" data-key="${key}"><i></i></button>
       </div>`;
   }
@@ -554,7 +549,6 @@
             <input id="f-ca" data-keep class="input" maxlength="40" value="${esc(custom ? custom.a : '')}" placeholder="Ví dụ: Phở"></label>
           <label class="field"><span>Từ thứ hai</span>
             <input id="f-cb" data-keep class="input" maxlength="40" value="${esc(custom ? custom.b : '')}" placeholder="Ví dụ: Bún bò"></label>
-          <p class="setting-hint">App tự chọn ngẫu nhiên từ nào cho dân thường, từ nào cho gián điệp.</p>
           <button class="btn btn-small" type="submit">Lưu cặp từ</button>
         </form>` : `
         <div class="setting">
@@ -574,10 +568,10 @@
     return `
       <section class="panel">
         <h2>Chia vai</h2>
-        ${stepper('spies', 'Gián điệp', 'Cầm từ khác với dân thường', r.spies, 'spy')}
-        ${stepper('whites', 'Mũ trắng', 'Không có từ nào', r.whites, 'white')}
+        ${stepper('spies', 'Gián điệp', r.spies, 'spy')}
+        ${stepper('whites', 'Mũ trắng', r.whites, 'white')}
         <div class="setting">
-          <div class="setting-text"><span class="setting-label"><i class="dot dot-civ"></i>Dân thường</span><span class="setting-hint">Những người còn lại</span></div>
+          <div class="setting-text"><span class="setting-label"><i class="dot dot-civ"></i>Dân thường</span></div>
           <output class="civ-count ${civ < 2 ? 'is-bad' : ''}">${Math.max(civ, 0)}</output>
         </div>
         ${showSuggest ? `<p class="suggest">Gợi ý cho ${n} người: ${s.spies} gián điệp, ${s.whites} mũ trắng. <button class="link" data-action="apply-suggest">Dùng gợi ý</button></p>` : ''}
@@ -585,7 +579,7 @@
 
       <section class="panel">
         <h2>Từ khoá</h2>
-        ${toggle('host_plays', 'Chủ phòng cùng chơi', 'Tắt đi nếu bạn chỉ làm quản trò: bạn không nhận từ và được xem hết bài.', r.host_plays)}
+        ${toggle('host_plays', 'Chủ phòng cùng chơi', r.host_plays)}
         ${!r.host_plays ? `
         <div class="setting">
           <div class="setting-text"><span class="setting-label">Nguồn từ</span></div>
@@ -595,11 +589,11 @@
           </div>
         </div>` : ''}
         ${wordSettings}
-        ${r.whites > 0 ? toggle('white_guess', 'Mũ trắng được đoán từ', 'Khi bị loại, mũ trắng gõ từ của dân thường. Trúng là thắng.', r.white_guess) : ''}
+        ${r.whites > 0 ? toggle('white_guess', 'Mũ trắng được đoán từ', r.white_guess) : ''}
       </section>
 
       <div class="start">
-        ${problem ? `<p class="start-problem">${esc(problem)}</p>` : `<p class="start-ready">${n} người chơi: ${civ} dân thường, ${r.spies} gián điệp, ${r.whites} mũ trắng.</p>`}
+        ${problem ? `<p class="start-problem">${esc(problem)}</p>` : ''}
         <button class="btn btn-go btn-block" data-action="start" ${problem ? 'disabled' : ''}>Chia bài và bắt đầu</button>
       </div>`;
   }
@@ -640,7 +634,6 @@
         <label class="field"><span>Cơ hội cuối: từ của dân thường là gì?</span>
           <input id="f-guess" data-keep class="input" maxlength="40" autocomplete="off" placeholder="Gõ từ bạn đoán"></label>
         <button class="btn btn-go btn-block" type="submit">Chốt đáp án</button>
-        <p class="setting-hint">Chỉ được đoán một lần. Gõ không dấu cũng được.</p>
       </form>`;
   }
 
@@ -652,7 +645,6 @@
       return `
         <section class="panel gm">
           <h2>Bạn là quản trò</h2>
-          <p>Bạn không nhận từ khoá. Điều khiển vòng nói, cho cả nhóm bỏ phiếu rồi lật bài người bị loại.</p>
           <button class="btn btn-small" data-action="peek" aria-pressed="${ui.peek}">${ui.peek ? 'Giấu bài lại' : 'Xem bài của mọi người'}</button>
           ${ui.peek && state.secret ? `
           <div class="words">
@@ -681,7 +673,6 @@
         <section class="secret secret-white">
           <p class="secret-label">Vai của bạn</p>
           <p class="secret-word">Mũ trắng</p>
-          <p class="secret-note">Bạn không có từ khoá. Nghe gợi ý của mọi người rồi diễn như thật.${r.white_guess ? ' Nếu bị loại, bạn được đoán từ của dân thường để thắng ngược.' : ''}</p>
         </section>`;
     }
 
@@ -695,7 +686,6 @@
           <span class="secret-face secret-front">
             <span class="secret-label">Từ khoá của bạn</span>
             <span class="secret-word">${ui.wordShown ? esc(me.word) : ''}</span>
-            <span class="secret-note">Dân thường hay gián điệp? Chính bạn cũng chưa biết. Chạm để giấu.</span>
           </span>
         </span>
       </button>`;
@@ -759,9 +749,8 @@
       </section>
       ${me.is_host ? `
       <div class="start">
-        <p class="start-ready">Sau mỗi vòng bỏ phiếu, bấm “Lật bài” ở người bị loại. Cả phòng chỉ thấy vai trò, không thấy từ.</p>
         <button class="btn btn-block" data-action="end-game">Kết thúc ván, lật hết bài</button>
-      </div>` : `<p class="foot-note">Chỉ chủ phòng thao tác trong lúc chơi. Màn hình của bạn tự cập nhật.</p>`}`;
+      </div>` : ''}`;
   }
 
   // ── kết thúc
