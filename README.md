@@ -22,7 +22,7 @@ Tuỳ chọn thêm: chủ phòng có thể tắt "Chủ phòng cùng chơi" đ�
 | `js/config.js` | URL và khoá publishable của Supabase |
 | `Dockerfile`, `nginx.conf.template` | Đóng gói web để chạy trên Cloud Run |
 | `supabase/migrations/001_imposter_schema.sql` | Bảng + các hàm RPC `imp_*` |
-| `supabase/migrations/002_imposter_words.sql` | Bộ từ khoá (sửa file này để thêm cặp từ) |
+| `supabase/migrations/002_imposter_words.sql` | Bộ từ khoá. Mỗi cặp (từ dân thường, từ gián điệp) phải có 3–5 điểm chung ghi trong cột `common`; database từ chối cặp không đủ |
 
 Vai trò và từ khoá chỉ nằm trên server. Các bảng bật RLS không có policy nên trình duyệt không đọc trực tiếp được; mọi thao tác đi qua hàm RPC và mỗi người chỉ nhận về đúng phần mình được biết.
 
