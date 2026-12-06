@@ -423,7 +423,7 @@
           <li><span>Chủ phòng tạo phòng, gửi link cho mọi người vào và chọn số gián điệp, số mũ trắng.</span></li>
           <li><span>Khi bắt đầu, mỗi người nhận một từ khoá. <b>Dân thường</b> chung một từ, <b>gián điệp</b> chung một từ khác gần nghĩa. Không ai biết mình thuộc phe nào.</span></li>
           <li><span><b>Mũ trắng</b> không có từ nào và biết điều đó, phải nghe mọi người để diễn theo.</span></li>
-          <li><span>Lần lượt theo thứ tự trên màn hình, mỗi người nói một gợi ý về từ của mình. Đừng nói lộ quá.</span></li>
+          <li><span>Lần lượt theo thứ tự trên màn hình, mỗi người nói một gợi ý về từ của mình. Đừng nói lộ quá. Từ ván thứ hai, người bị lật bài cuối cùng ở ván trước nói đầu.</span></li>
           <li><span>Hết vòng thì cả nhóm bỏ phiếu. Chủ phòng lật bài người bị loại, cả phòng chỉ thấy vai trò chứ không thấy từ.</span></li>
           <li><span>Mũ trắng chỉ được đoán sau khi bị loại, một lần, phải đoán đúng <b>cả hai từ</b> của dân thường và gián điệp. Đúng cả hai là mũ trắng thắng luôn.</span></li>
           <li><span>Dân thường thắng khi loại hết gián điệp và mũ trắng. <b>Gián điệp</b> thắng khi số dân thường còn lại ít hơn hoặc bằng số gián điệp.</span></li>

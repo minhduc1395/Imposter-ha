@@ -7,7 +7,7 @@ App quản trò online cho trò chơi đoán gián điệp. Chủ phòng tạo p
 1. Chủ phòng tạo phòng rồi gửi link (hoặc mã QR, mã phòng 5 chữ) cho mọi người. Ai vào cũng chỉ cần nhập tên.
 2. Chủ phòng chọn số **gián điệp**, số **mũ trắng**, ngôn ngữ từ khoá (Tiếng Việt / English) và chủ đề. Những người còn lại là **dân thường**.
 3. Bấm bắt đầu: dân thường nhận chung một từ, gián điệp nhận chung một từ khác gần nghĩa, mũ trắng không có từ. Dân thường và gián điệp không biết mình thuộc phe nào.
-4. Trong ván chỉ chủ phòng thao tác được. App xếp sẵn thứ tự nói (mũ trắng không bao giờ nói đầu).
+4. Trong ván chỉ chủ phòng thao tác được. App xếp sẵn thứ tự nói: mũ trắng không bao giờ nói đầu; từ ván thứ hai, người bị lật bài cuối cùng ở ván trước nói đầu (nếu người đó không phải mũ trắng ở ván mới).
 5. Sau mỗi vòng bỏ phiếu, chủ phòng bấm **Lật bài** người bị loại. Cả phòng chỉ thấy vai trò, không thấy từ. Màn hình người bị loại chuyển sang "Bạn đã bị loại".
 6. Mũ trắng chỉ được đoán sau khi bị loại, một lần, phải gõ đúng **cả hai từ** (của dân thường và của gián điệp, không cần đúng thứ tự). Đúng cả hai là mũ trắng thắng. Đoán sai thì app không công bố hai từ đã đoán (tắt được lượt đoán trong cài đặt).
 7. Dân thường thắng khi loại hết gián điệp và mũ trắng. Gián điệp thắng khi số dân thường còn lại ít hơn hoặc bằng số gián điệp còn lại. Hết ván app lật toàn bộ vai và hai từ khoá, chủ phòng bấm **Chơi ván mới** để chơi tiếp với cùng nhóm.

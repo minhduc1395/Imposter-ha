@@ -19,12 +19,14 @@ create table if not exists public.imp_rooms (
   word_spy      text,
   winner        text check (winner in ('civilians', 'infiltrators', 'white', 'none')),
   pending_guess uuid,
+  last_out      uuid,  -- người bị lật bài cuối cùng: nói đầu ở ván sau
   game_no       int not null default 0,
   events        jsonb not null default '[]'::jsonb,
   used_words    int[] not null default '{}',
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()
 );
+alter table public.imp_rooms add column if not exists last_out uuid;
 
 create table if not exists public.imp_players (
   id        uuid primary key default gen_random_uuid(),
@@ -396,10 +398,15 @@ begin
                      else 'civilian' end
     from shuffled s where p.id = s.id;
 
-  -- thứ tự nói ngẫu nhiên, mũ trắng không bao giờ nói đầu
+  -- người nói đầu: người bị lật bài cuối cùng ở ván trước (nếu còn chơi);
+  -- không thì chọn ngẫu nhiên. Mũ trắng không bao giờ nói đầu.
   select id into v_first from public.imp_players
-   where room_code = r.code and role in ('civilian', 'spy')
-   order by random() limit 1;
+   where room_code = r.code and role in ('civilian', 'spy') and id = r.last_out;
+  if v_first is null then
+    select id into v_first from public.imp_players
+     where room_code = r.code and role in ('civilian', 'spy')
+     order by random() limit 1;
+  end if;
 
   with ordered as (
     select id, row_number() over (order by (id = v_first) desc, random()) as rn
@@ -408,7 +415,7 @@ begin
   update public.imp_players p set seat = o.rn from ordered o where p.id = o.id;
 
   update public.imp_rooms set
-    phase = 'playing', word_civ = v_a, word_spy = v_b, winner = null, pending_guess = null,
+    phase = 'playing', word_civ = v_a, word_spy = v_b, winner = null, pending_guess = null, last_out = null,
     events = '[]'::jsonb, game_no = game_no + 1, used_words = r.used_words, updated_at = now()
   where code = r.code;
 end $$;
@@ -438,6 +445,7 @@ begin
       'seq', jsonb_array_length(events) + 1, 'type', 'elim',
       'player_id', t.id, 'name', t.name, 'role', t.role),
     pending_guess = case when t.role = 'white' and white_guess then t.id end,
+    last_out = t.id,
     updated_at = now()
   where code = r.code;
 
