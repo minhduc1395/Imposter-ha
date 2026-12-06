@@ -20,6 +20,7 @@ Tuỳ chọn thêm: chủ phòng có thể tắt "Chủ phòng cùng chơi" đ�
 | --- | --- |
 | `index.html`, `css/`, `js/` | Web tĩnh, không cần build |
 | `js/config.js` | URL và khoá publishable của Supabase |
+| `Dockerfile`, `nginx.conf.template` | Đóng gói web để chạy trên Cloud Run |
 | `supabase/migrations/001_imposter_schema.sql` | Bảng + các hàm RPC `imp_*` |
 | `supabase/migrations/002_imposter_words.sql` | Bộ từ khoá (sửa file này để thêm cặp từ) |
 
@@ -30,5 +31,16 @@ Vai trò và từ khoá chỉ nằm trên server. Các bảng bật RLS không c
 1. Tạo project Supabase, mở SQL Editor và chạy lần lượt hai file trong `supabase/migrations/`.
 2. Điền `supabaseUrl` và `supabaseKey` (khoá publishable / anon) vào `js/config.js`.
 3. Đưa thư mục này lên bất kỳ dịch vụ web tĩnh nào (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
+
+### Deploy lên Google Cloud Run
+
+Repo có sẵn `Dockerfile` (nginx phục vụ web tĩnh). Trong Cloud Shell hoặc máy đã đăng nhập `gcloud`:
+
+```bash
+git clone https://github.com/minhduc1395/Imposter-ha && cd Imposter-ha
+gcloud run deploy imposter-ha --source . --region asia-southeast1 --allow-unauthenticated
+```
+
+Lệnh in ra `Service URL`, đó là link chơi.
 
 Link mời có dạng `https://<địa-chỉ-web>/?room=ABCDE`.
