@@ -422,13 +422,13 @@
       <details class="rules" ${open ? 'open' : ''}>
         <summary>Luật chơi</summary>
         <ol>
-          <li>Chủ phòng tạo phòng, gửi link cho mọi người vào và chọn số gián điệp, số mũ trắng.</li>
-          <li>Khi bắt đầu, mỗi người nhận một từ khoá. <b>Dân thường</b> chung một từ, <b>gián điệp</b> chung một từ khác gần nghĩa. Không ai biết mình thuộc phe nào.</li>
-          <li><b>Mũ trắng</b> không có từ nào và biết điều đó, phải nghe mọi người để diễn theo.</li>
-          <li>Lần lượt theo thứ tự trên màn hình, mỗi người nói một gợi ý về từ của mình. Đừng nói lộ quá.</li>
-          <li>Hết vòng thì cả nhóm bỏ phiếu. Chủ phòng lật bài người bị loại, cả phòng chỉ thấy vai trò chứ không thấy từ.</li>
-          <li>Mũ trắng bị loại được đoán từ của dân thường một lần, đoán trúng là thắng luôn.</li>
-          <li>Dân thường thắng khi loại hết gián điệp và mũ trắng. Phe còn lại thắng khi chỉ còn 1 dân thường.</li>
+          <li><span>Chủ phòng tạo phòng, gửi link cho mọi người vào và chọn số gián điệp, số mũ trắng.</span></li>
+          <li><span>Khi bắt đầu, mỗi người nhận một từ khoá. <b>Dân thường</b> chung một từ, <b>gián điệp</b> chung một từ khác gần nghĩa. Không ai biết mình thuộc phe nào.</span></li>
+          <li><span><b>Mũ trắng</b> không có từ nào và biết điều đó, phải nghe mọi người để diễn theo.</span></li>
+          <li><span>Lần lượt theo thứ tự trên màn hình, mỗi người nói một gợi ý về từ của mình. Đừng nói lộ quá.</span></li>
+          <li><span>Hết vòng thì cả nhóm bỏ phiếu. Chủ phòng lật bài người bị loại, cả phòng chỉ thấy vai trò chứ không thấy từ.</span></li>
+          <li><span>Mũ trắng bị loại được đoán từ của dân thường một lần, đoán trúng là thắng luôn.</span></li>
+          <li><span>Dân thường thắng khi loại hết gián điệp và mũ trắng. Phe còn lại thắng khi chỉ còn 1 dân thường.</span></li>
         </ol>
       </details>`;
   }
