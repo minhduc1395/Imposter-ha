@@ -44,7 +44,7 @@
     PENDING_GUESS: 'Chờ mũ trắng đoán xong đã.',
     BAD_TARGET: 'Người này đã bị loại rồi.',
     NOT_YOUR_GUESS: 'Chưa tới lượt bạn đoán.',
-    GUESS_REQUIRED: 'Nhập từ bạn đoán.',
+    GUESS_REQUIRED: 'Nhập đủ hai từ bạn đoán.',
     NO_PENDING_GUESS: 'Không có lượt đoán nào đang chờ.'
   };
 
@@ -289,12 +289,13 @@
   }
 
   function guessOverlay(ev) {
-    const body = ev.guess == null
-      ? `<p class="ov-sub">không đoán từ khoá.</p>`
-      : `<p class="ov-sub">đoán từ của dân thường là</p><p class="ov-guess">“${esc(ev.guess)}”</p>`;
+    const words = Array.isArray(ev.guess) ? ev.guess : null;
+    const body = words
+      ? `<p class="ov-sub">đoán hai từ khoá là</p><p class="ov-guess">“${esc(words[0])}” và “${esc(words[1])}”</p>`
+      : `<p class="ov-sub">${ev.guessed ? 'đã chốt hai từ khoá.' : 'không đoán từ khoá.'}</p>`;
     const verdict = ev.correct
       ? `<p class="ov-verdict ok">Chính xác! Mũ trắng lật kèo.</p>`
-      : `<p class="ov-verdict no">${ev.guess == null ? 'Coi như đoán sai.' : 'Sai rồi!'}</p>`;
+      : `<p class="ov-verdict no">${ev.guessed ? 'Sai rồi!' : 'Coi như đoán sai.'}</p>`;
     return `
       <div class="ov" data-action="ov-dismiss" role="dialog" aria-label="Mũ trắng đoán từ">
         <div class="ov-inner">
@@ -424,8 +425,8 @@
           <li><span><b>Mũ trắng</b> không có từ nào và biết điều đó, phải nghe mọi người để diễn theo.</span></li>
           <li><span>Lần lượt theo thứ tự trên màn hình, mỗi người nói một gợi ý về từ của mình. Đừng nói lộ quá.</span></li>
           <li><span>Hết vòng thì cả nhóm bỏ phiếu. Chủ phòng lật bài người bị loại, cả phòng chỉ thấy vai trò chứ không thấy từ.</span></li>
-          <li><span>Mũ trắng bị loại được đoán từ của dân thường một lần, đoán trúng là thắng luôn.</span></li>
-          <li><span>Dân thường thắng khi loại hết gián điệp và mũ trắng. Phe còn lại thắng khi chỉ còn 1 dân thường.</span></li>
+          <li><span>Mũ trắng chỉ được đoán sau khi bị loại, một lần, phải đoán đúng <b>cả hai từ</b> của dân thường và gián điệp. Đúng cả hai là mũ trắng thắng luôn.</span></li>
+          <li><span>Dân thường thắng khi loại hết gián điệp và mũ trắng. <b>Gián điệp</b> thắng khi số dân thường còn lại ít hơn hoặc bằng số gián điệp.</span></li>
         </ol>
       </details>`;
   }
@@ -449,7 +450,8 @@
     if (n < 3) return `Cần ít nhất 3 người chơi, hiện có ${n}.`;
     if (r.spies + r.whites < 1) return 'Cần ít nhất 1 gián điệp hoặc 1 mũ trắng.';
     if (civ < 2) return 'Phải còn ít nhất 2 dân thường. Giảm bớt gián điệp hoặc mũ trắng.';
-    if (civ < r.spies + r.whites) return 'Dân thường đang ít hơn phe gián điệp. Giảm bớt gián điệp hoặc mũ trắng.';
+    if (civ <= r.spies) return 'Dân thường phải nhiều hơn gián điệp. Giảm bớt gián điệp.';
+    if (civ < r.spies + r.whites) return 'Dân thường đang ít hơn tổng gián điệp và mũ trắng. Giảm bớt gián điệp hoặc mũ trắng.';
     return '';
   }
 
@@ -631,8 +633,11 @@
   function guessForm() {
     return `
       <form class="guess" data-form="guess" novalidate>
-        <label class="field"><span>Cơ hội cuối: từ của dân thường là gì?</span>
-          <input id="f-guess" data-keep class="input" maxlength="40" autocomplete="off" placeholder="Gõ từ bạn đoán"></label>
+        <p class="guess-title">Cơ hội cuối: đoán đúng cả hai từ khoá là bạn thắng</p>
+        <label class="field"><span>Từ thứ nhất</span>
+          <input id="f-guess" data-keep class="input" maxlength="40" autocomplete="off" placeholder="Ví dụ: Phở"></label>
+        <label class="field"><span>Từ thứ hai</span>
+          <input id="f-guess2" data-keep class="input" maxlength="40" autocomplete="off" placeholder="Ví dụ: Bún bò"></label>
         <button class="btn btn-go btn-block" type="submit">Chốt đáp án</button>
       </form>`;
   }
@@ -760,15 +765,15 @@
     const inGame = state.players.filter((p) => p.in_game);
     const win = {
       civilians: { title: 'Dân thường thắng!', sub: 'Đã loại sạch gián điệp và mũ trắng.', cls: 'civ' },
-      infiltrators: { title: 'Phe gián điệp thắng!', sub: 'Dân thường chỉ còn lại một người.', cls: 'spy' },
-      white: { title: 'Mũ trắng lật kèo!', sub: 'Đoán trúng từ khoá của dân thường.', cls: 'white' },
+      infiltrators: { title: 'Gián điệp thắng!', sub: 'Dân thường không còn đông hơn gián điệp.', cls: 'spy' },
+      white: { title: 'Mũ trắng lật kèo!', sub: 'Đoán trúng cả hai từ khoá.', cls: 'white' },
       none: { title: 'Ván đã kết thúc', sub: 'Chủ phòng dừng ván và lật hết bài.', cls: 'none' }
     }[r.winner || 'none'];
 
     let mine = '';
     if (me.in_game && r.winner && r.winner !== 'none') {
       const won = (r.winner === 'civilians' && me.role === 'civilian')
-        || (r.winner === 'infiltrators' && me.role !== 'civilian')
+        || (r.winner === 'infiltrators' && me.role === 'spy')
         || (r.winner === 'white' && me.role === 'white');
       mine = `<p class="result-mine">${won ? 'Bạn ở phe thắng.' : 'Bạn ở phe thua.'}</p>`;
     }
@@ -982,10 +987,11 @@
       refresh();
     },
     async guess() {
-      const input = document.getElementById('f-guess');
-      const guess = input.value.trim();
-      if (!guess) return toast(ERR.GUESS_REQUIRED);
-      confirmBox('Chốt “' + guess + '”?', 'Bạn chỉ được đoán một lần.', 'Chốt đáp án', () => act('imp_guess', { p_guess: guess }));
+      const a = document.getElementById('f-guess').value.trim();
+      const b = document.getElementById('f-guess2').value.trim();
+      if (!a || !b) return toast(ERR.GUESS_REQUIRED);
+      confirmBox('Chốt “' + a + '” và “' + b + '”?', 'Bạn chỉ được đoán một lần.', 'Chốt đáp án',
+        () => act('imp_guess', { p_guess_a: a, p_guess_b: b }));
     }
   };
 

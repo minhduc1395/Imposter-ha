@@ -436,6 +436,9 @@ form { display: flex; flex-direction: column; gap: 14px; }
 }
 
 .guess { width: 100%; margin-top: 12px; padding: 16px; background: var(--paper); color: var(--ink); border-radius: 18px; text-align: left; }
+.guess .field + .field { margin-top: 10px; }
+.guess-title { margin: 0 0 12px; font-weight: 800; }
+.guess .btn { margin-top: 14px; }
 
 .pending p { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pending .btn { align-self: flex-start; }

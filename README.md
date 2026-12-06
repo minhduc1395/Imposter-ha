@@ -9,8 +9,8 @@ App quản trò online cho trò chơi đoán gián điệp. Chủ phòng tạo p
 3. Bấm bắt đầu: dân thường nhận chung một từ, gián điệp nhận chung một từ khác gần nghĩa, mũ trắng không có từ. Dân thường và gián điệp không biết mình thuộc phe nào.
 4. Trong ván chỉ chủ phòng thao tác được. App xếp sẵn thứ tự nói (mũ trắng không bao giờ nói đầu).
 5. Sau mỗi vòng bỏ phiếu, chủ phòng bấm **Lật bài** người bị loại. Cả phòng chỉ thấy vai trò, không thấy từ. Màn hình người bị loại chuyển sang "Bạn đã bị loại".
-6. Mũ trắng bị loại được gõ đoán từ của dân thường một lần, trúng là thắng (tắt được trong cài đặt).
-7. Dân thường thắng khi loại hết gián điệp và mũ trắng. Phe gián điệp thắng khi chỉ còn 1 dân thường. Hết ván app lật toàn bộ vai và hai từ khoá, chủ phòng bấm **Chơi ván mới** để chơi tiếp với cùng nhóm.
+6. Mũ trắng chỉ được đoán sau khi bị loại, một lần, phải gõ đúng **cả hai từ** (của dân thường và của gián điệp, không cần đúng thứ tự). Đúng cả hai là mũ trắng thắng. Đoán sai thì app không công bố hai từ đã đoán (tắt được lượt đoán trong cài đặt).
+7. Dân thường thắng khi loại hết gián điệp và mũ trắng. Gián điệp thắng khi số dân thường còn lại ít hơn hoặc bằng số gián điệp còn lại. Hết ván app lật toàn bộ vai và hai từ khoá, chủ phòng bấm **Chơi ván mới** để chơi tiếp với cùng nhóm.
 
 Tuỳ chọn thêm: chủ phòng có thể tắt "Chủ phòng cùng chơi" để làm quản trò thuần (xem được hết bài, tự nhập cặp từ riêng).
 

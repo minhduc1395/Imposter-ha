@@ -105,21 +105,23 @@ begin
 end $$;
 
 -- Dân thường thắng khi loại hết gián điệp + mũ trắng.
--- Phe gián điệp thắng khi chỉ còn tối đa 1 dân thường.
+-- Phe gián điệp thắng khi số dân thường còn lại ít hơn hoặc bằng số gián điệp còn lại.
 create or replace function public.imp_check_win(p_code text) returns void
 language plpgsql security definer set search_path = '' as $$
 declare
   v_civ int;
-  v_inf int;
+  v_spy int;
+  v_white int;
   v_winner text;
 begin
   select count(*) filter (where role = 'civilian' and alive),
-         count(*) filter (where role in ('spy', 'white') and alive)
-    into v_civ, v_inf
+         count(*) filter (where role = 'spy' and alive),
+         count(*) filter (where role = 'white' and alive)
+    into v_civ, v_spy, v_white
     from public.imp_players where room_code = p_code;
 
-  if v_inf = 0 then v_winner := 'civilians';
-  elsif v_civ <= 1 then v_winner := 'infiltrators';
+  if v_spy = 0 and v_white = 0 then v_winner := 'civilians';
+  elsif v_civ <= v_spy then v_winner := 'infiltrators';
   end if;
 
   if v_winner is not null then
@@ -348,7 +350,7 @@ begin
   v_civ := v_n - r.spies - r.whites;
 
   if v_n < 3 then raise exception 'NOT_ENOUGH_PLAYERS'; end if;
-  if r.spies + r.whites < 1 or v_civ < 2 or v_civ < r.spies + r.whites then
+  if r.spies + r.whites < 1 or v_civ < 2 or v_civ <= r.spies or v_civ < r.spies + r.whites then
     raise exception 'BAD_ROLE_COUNTS';
   end if;
 
@@ -444,14 +446,25 @@ begin
   end if;
 end $$;
 
--- Mũ trắng vừa bị loại đoán từ của dân thường (1 lần).
-create or replace function public.imp_guess(p_code text, p_pid uuid, p_token uuid, p_guess text)
+-- Mũ trắng chỉ được đoán sau khi bị loại, một lần, phải đoán đúng cả hai từ (không cần đúng thứ tự).
+-- Đoán sai thì không công bố hai từ đã đoán, để không lộ từ nào cho phe còn lại.
+create or replace function public.imp_word_match(p_guess text, p_word text) returns boolean
+language sql immutable set search_path = '' as $$
+  -- gõ không dấu vẫn được tính nếu khớp sau khi bỏ dấu
+  select public.imp_norm(p_guess) = public.imp_norm(p_word)
+      or (public.imp_norm(p_guess) = public.imp_strip(p_guess)
+          and public.imp_strip(p_guess) = public.imp_strip(p_word))
+$$;
+
+drop function if exists public.imp_guess(text, uuid, uuid, text);
+create or replace function public.imp_guess(p_code text, p_pid uuid, p_token uuid, p_guess_a text, p_guess_b text)
 returns json
 language plpgsql security definer set search_path = '' as $$
 declare
   me public.imp_players;
   r public.imp_rooms;
-  v_guess text := left(btrim(coalesce(p_guess, '')), 40);
+  v_a text := left(btrim(coalesce(p_guess_a, '')), 40);
+  v_b text := left(btrim(coalesce(p_guess_b, '')), 40);
   v_ok boolean;
 begin
   me := public.imp_auth(p_code, p_pid, p_token);
@@ -459,17 +472,16 @@ begin
   if r.phase <> 'playing' or r.pending_guess is distinct from me.id then
     raise exception 'NOT_YOUR_GUESS';
   end if;
-  if v_guess = '' then raise exception 'GUESS_REQUIRED'; end if;
+  if v_a = '' or v_b = '' then raise exception 'GUESS_REQUIRED'; end if;
 
-  -- gõ không dấu vẫn được tính nếu khớp sau khi bỏ dấu
-  v_ok := public.imp_norm(v_guess) = public.imp_norm(r.word_civ)
-       or (public.imp_norm(v_guess) = public.imp_strip(v_guess)
-           and public.imp_strip(v_guess) = public.imp_strip(r.word_civ));
+  v_ok := (public.imp_word_match(v_a, r.word_civ) and public.imp_word_match(v_b, r.word_spy))
+       or (public.imp_word_match(v_a, r.word_spy) and public.imp_word_match(v_b, r.word_civ));
 
   update public.imp_rooms set
     events = events || jsonb_build_object(
       'seq', jsonb_array_length(events) + 1, 'type', 'guess',
-      'player_id', me.id, 'name', me.name, 'guess', v_guess, 'correct', v_ok),
+      'player_id', me.id, 'name', me.name, 'guessed', true, 'correct', v_ok,
+      'guess', case when v_ok then jsonb_build_array(v_a, v_b) end),
     pending_guess = null,
     updated_at = now()
   where code = r.code;
@@ -499,7 +511,7 @@ begin
   update public.imp_rooms set
     events = events || jsonb_build_object(
       'seq', jsonb_array_length(events) + 1, 'type', 'guess',
-      'player_id', t.id, 'name', t.name, 'guess', null, 'correct', false),
+      'player_id', t.id, 'name', t.name, 'guessed', false, 'guess', null, 'correct', false),
     pending_guess = null,
     updated_at = now()
   where code = r.code;
